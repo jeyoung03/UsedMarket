@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+  <mapper namespace="com.shop.mapper.MypageMapper" >
+  	<update id="setmypageUpdate" parameterType="com.shop.model.MemberVO">
+  		update MEMBER_INFO set memberNickname = #{memberNickname} where memberId = #{memberId}
+  	</update>
+  	
+  	
+  	<select id="getmemberUpdate" resultType="com.shop.model.MemberVO">
+  		select * from MEMBER_INFO where memberId = #{memberId}
+  	</select>
+  	
+	<select id="sellinglistSelect" resultType="com.shop.model.GoodsVO">
+	    SELECT *
+	    FROM (
+	        SELECT ROWNUM AS rn, a.*
+	        FROM (
+	            SELECT g.*, m.memberNickname
+	            FROM GOODS_INFO g
+	            JOIN MEMBER_INFO m ON g.seller = m.memberId
+	            <where>
+	                <!-- 판매자 조건-->
+	                g.seller = #{memberId}
+	                
+	                <!-- 검색 키워드 조건 -->
+	                <if test="keyword != null and keyword != ''">
+	                    AND g.title LIKE '%' || #{keyword} || '%'
+	                </if>
+	            </where>
+	            ORDER BY g.goodsId DESC
+	        ) a
+	        <![CDATA[
+	        WHERE ROWNUM <= #{pageNum} * #{amount}
+	        ]]>
+	    )
+	    <![CDATA[
+	    WHERE rn > (#{pageNum} - 1) * #{amount}
+	    ]]>
+	</select>
+	
+	<select id="sellingtotalSelect" resultType="int">
+    SELECT COUNT(*)
+    FROM GOODS_INFO
+    <where>
+        <!-- 판매자 조건 -->
+        seller = #{memberId}
+        
+        <!-- 검색 키워드 조건 -->
+        <if test="keyword != null and keyword != ''">
+            AND title LIKE '%' || #{keyword} || '%'
+        </if>
+    </where>
+</select>
+	
+<select id="buyinglistSelect" resultType="com.shop.model.GoodsVO">
+	    SELECT *
+	    FROM (
+	        SELECT ROWNUM AS rn, a.*
+	        FROM (
+	            SELECT g.*, m.memberNickname
+	            FROM GOODS_INFO g
+	            JOIN MEMBER_INFO m ON g.seller = m.memberId
+	            <where>
+	                <!-- 구매자 조건 -->
+	                g.buyer = #{memberId}
+	                
+	                <!-- 검색 키워드 조건 -->
+	                <if test="keyword != null and keyword != ''">
+	                    AND g.title LIKE '%' || #{keyword} || '%'
+	                </if>
+	            </where>
+	            ORDER BY g.goodsId DESC
+	        ) a
+	        <![CDATA[
+	        WHERE ROWNUM <= #{pageNum} * #{amount}
+	        ]]>
+	    )
+	    <![CDATA[
+	    WHERE rn > (#{pageNum} - 1) * #{amount}
+	    ]]>
+	</select>
+	
+	<select id="buyingtotalSelect" resultType="int">
+    SELECT COUNT(*)
+    FROM GOODS_INFO
+    <where>
+        <!-- 구매자 조건 -->
+        buyer = #{memberId}
+        
+        <!-- 검색 키워드 조건 -->
+        <if test="keyword != null and keyword != ''">
+            AND title LIKE '%' || #{keyword} || '%'
+        </if>
+    </where>
+</select>
+
+
+<select id="mainlistSelect" resultType="com.shop.model.GoodsVO">
+	    SELECT *
+	    FROM (
+	        SELECT ROWNUM AS rn, a.*
+	        FROM (
+	            SELECT g.*, m.memberNickname
+	            FROM GOODS_INFO g
+	            JOIN MEMBER_INFO m ON g.seller = m.memberId
+	            <where>
+	                <!-- 구매자 조건 -->
+	                (g.buyer = #{memberId} OR g.seller = #{memberId}) AND (g.status BETWEEN 1 AND 3)
+	                
+	                <!-- 검색 키워드 조건 -->
+	                <if test="keyword != null and keyword != ''">
+	                    AND g.title LIKE '%' || #{keyword} || '%'
+	                </if>
+	            </where>
+	            ORDER BY g.goodsId DESC
+	        ) a
+	        <![CDATA[
+	        WHERE ROWNUM <= #{pageNum} * #{amount}
+	        ]]>
+	    )
+	    <![CDATA[
+	    WHERE rn > (#{pageNum} - 1) * #{amount}
+	    ]]>
+	</select>
+	
+	<select id="maintotalSelect" resultType="int">
+    SELECT COUNT(*)
+    FROM GOODS_INFO g
+    <where>
+        <!-- 구매자 조건 -->
+        (g.buyer = #{memberId} OR g.seller = #{memberId}) AND (g.status BETWEEN 1 AND 4)
+        
+        <!-- 검색 키워드 조건 -->
+        <if test="keyword != null and keyword != ''">
+            AND title LIKE '%' || #{keyword} || '%'
+        </if>
+    </where>
+</select>
+ </mapper>

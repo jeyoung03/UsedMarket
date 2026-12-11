@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+  <mapper namespace="com.shop.mapper.TradeMapper" >
+	<insert id="goodssellsInsert" parameterType="com.shop.model.GoodsVO">
+    <selectKey keyProperty="goodsId" resultType="int" order="BEFORE">
+        SELECT GOODS_SEQ.NEXTVAL FROM dual
+    </selectKey>
+    INSERT INTO goods_info(
+        goodsId,
+        title,
+        image,
+        price,
+        region1,
+        region2,
+        content,
+        safe,
+        seller
+    )
+    VALUES (
+        #{goodsId},
+        #{title},
+        #{image},
+        #{price},
+        #{region1},
+        #{region2},
+        #{content},
+        #{safe, jdbcType=VARCHAR},
+        #{seller}
+    )
+</insert>
+
+
+	
+	<!-- 이미지 등록 -->
+	<insert id="imageInsert">
+	
+		insert into goods_image(goodsId, fileName, uploadPath, uuid) values (#{goodsId}, #{fileName}, #{uploadPath}, #{uuid})
+	
+	</insert>
+	
+	<select id="attachlistSelect" resultType="com.shop.model.AttachImageVO">
+	
+		select * from goods_image where goodsId = #{goodsId}
+	</select>
+	
+	<select id="goodsdetailSelect" resultType="com.shop.model.GoodsVO">
+    SELECT g.goodsId,
+           g.title,
+           g.image,
+           g.price,
+           g.region1,
+           g.region2,
+           g.content,
+           g.safe,
+           g.seller,
+           g.buyer,
+           g.status,
+           m.memberNickname
+    FROM goods_info g
+    JOIN member_info m ON g.seller = m.memberId
+    WHERE g.goodsId = #{goodsId}
+</select>
+
+<select id="trademainSelect" resultType="com.shop.model.GoodsVO">
+    <![CDATA[
+   SELECT *
+	FROM (
+	    SELECT g.*, m.memberNickname, ROWNUM AS rnum
+	    FROM (
+	        SELECT *
+	        FROM goods_info
+	        ORDER BY goodsId DESC
+	    ) g
+	    JOIN member_info m
+	      ON g.seller = m.memberId
+	) 
+	 WHERE ROWNUM <= 12
+
+    ]]>
+</select>
+
+<select id="tradelistSelect" resultType="com.shop.model.GoodsVO">
+    SELECT *
+    FROM (
+        SELECT ROWNUM AS rn, a.*
+        FROM (
+            SELECT g.*, m.memberNickname
+            FROM GOODS_INFO g
+            JOIN MEMBER_INFO m ON g.seller = m.memberId
+            <where>
+                <if test="keyword != null and keyword != ''">
+                    g.title LIKE '%' || #{keyword} || '%'
+                </if>
+            </where>
+            ORDER BY g.goodsId DESC
+        ) a
+        <![CDATA[
+        WHERE ROWNUM <= #{pageNum} * #{amount}
+        ]]>
+    )
+    <![CDATA[
+    WHERE rn > (#{pageNum} - 1) * #{amount}
+    ]]>
+</select>
+
+
+
+<select id="tradetotalSelect" resultType="int">
+	select count(*) from GOODS_INFO
+          
+          <if test="keyword != null">
+          
+             where title like '%' || #{keyword} || '%'
+          
+          </if>
+</select>
+
+
+<update id="updateTradeStatus">
+    UPDATE goods
+    SET status = #{status},
+        buyer  = #{buyerId}
+    WHERE goods_id = #{goodsId}
+</update>
+
+
+<delete id="goodsDelete">
+	delete from GOODS_INFO where goodsId = #{goodsId}
+</delete>
+
+<!-- criteria(검색조건) -->
+	<sql id="criteria">
+		    <if test="keyword != null">
+			    title like '%' || #{keyword} || '%' and
+			</if>
+	</sql>
+
+	
+	<!-- 상품 검색 -->
+	<select id="getGoodsList" resultType="com.shop.model.GoodsVO">
+	
+		<![CDATA[
+		    select * from(
+		        select /*+INDEX_DESC(GOODS_INFO GOODS_SEQ)*/ rownum as rn, g.*,m.memberNickname
+		        
+		        from GOODS_INFO g
+		        JOIN MEMBER_INFO m ON g.seller = m.memberId
+		        where 
+	    ]]>
+	    
+	    <include refid="criteria"></include>
+	    
+	    <![CDATA[
+	    		        
+		        rownum <= #{pageNum} * #{amount} 
+	        	)
+	        where rn > (#{pageNum} -1) * #{amount}
+		]]>	  		
+	
+	</select>
+	
+	<!-- 상품 총 개수 -->
+	<select id="goodsGetTotal" resultType="int">
+	
+		select count(*) from GOODS_INFO
+		where
+		<include refid="criteria"></include> 
+		goodsId >0
+		
+	</select>
+	
+	<update id="goodsstatusUpdate" parameterType="int">
+		update GOODS_INFO set status=#{status} where goodsId = #{goodsId}
+	</update>
+
+ </mapper>

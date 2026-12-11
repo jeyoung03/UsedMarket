@@ -1,0 +1,23 @@
+@charset "UTF-8";
+.footer_wrapper{
+	width: 100%;
+	height: 300px;
+	background-color: lightgray;
+}
+
+.footer_wrap{
+	width: 1080px;
+	margin: 0 auto;
+	height:100%;
+}
+
+.footer_ex_list{
+	list-style: none;
+	text-align: center;
+}
+
+.footer_ex_list li{
+	display: inline-block;
+	margin-right: 20px;
+
+}

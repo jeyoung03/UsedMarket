@@ -1,0 +1,23 @@
+# Maven
+target/
+
+# Eclipse / STS
+.project
+.classpath
+.settings/
+
+# IntelliJ
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# Log
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+src/main/webapp/WEB-INF/spring/root-context.xml

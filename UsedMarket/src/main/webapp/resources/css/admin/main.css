@@ -1,0 +1,142 @@
+@charset "UTF-8";
+*{
+	margin: 0;
+	padding:0;
+}
+.wrapper{
+	width: 100%;
+}
+
+.wrap{
+	width: 1080px;
+	margin: 0 auto;
+	display: flex; /*flex 배치 가로방향으로 왼쪽부터 */
+	flex-direction: row;
+	justify-content: flex-start;
+}
+
+.content_wrapper{
+	width: 80%;
+	height: 800px;
+	float:left;
+	border-left: 1px solid black;
+	flex: 1; /* 남은 공간을 모두 차지 */
+}
+
+.content_wrap{
+	margin: 20px;
+	height: 100%;
+	width: 100%;
+}
+
+
+/* 공지 영역 */
+.notion_wrap {
+	flex: 0 0 800px; /* 폭 고정 */
+    width: auto;          /* 내용 크기에 맞게 */
+    max-width: 800px;     /* 원하는 최대 폭 */
+    margin: 20px auto;    /* 가운데 정렬 */
+    border: 0.5px solid rgba(0,0,0,0.12);
+    border-radius: 12px;
+}
+
+
+.notion_wrap table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.notion_wrap thead {
+    background: #f5f5f3;
+    border-bottom: 0.5px solid rgba(0,0,0,0.12);
+}
+
+.notion_wrap th {
+    padding: 10px 20px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #888780;
+    text-align: center;
+}
+
+.notion_wrap td {
+    padding: 13px 20px;
+    font-size: 14px;
+    text-align: center;
+    color: #2c2c2a;
+    border-bottom: 0.5px solid rgba(0,0,0,0.08);
+}
+
+.notion_wrap tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.notion_wrap tbody tr:hover {
+    background: #f5f5f3;
+    cursor: pointer;
+}
+
+.notion_wrap tbody tr:hover .move {
+    color: #185fa5;
+}
+
+.notion_line {
+    border-right: none;
+    width: 80px;
+    color: #888780 !important;
+    font-size: 13px !important;
+}
+
+.notion_title,
+.notion_wrap td:nth-child(2) {
+    width: 40%;
+    text-align: left !important;
+    padding-left: 20px !important;
+}
+
+
+.notion_wrap td:nth-child(4),
+.notion_wrap td:nth-child(5) {
+    font-size: 12px;
+    color: #888780;
+}
+
+	/* 페이지 버튼 인터페이스 */
+.pageMaker_wrap{
+	text-align: center;
+    margin-top: 30px;
+    margin-bottom: 40px;
+}
+.pageMaker_wrap a{
+	color : black;
+}
+.pageMaker {
+    list-style: none;
+    display: flex;
+    justify-content: center; /* 가운데 정렬 */
+    gap: 10px;               /* 버튼 간격 */
+    flex-wrap: wrap;         /* 줄바꿈 허용 */
+}
+
+.pageMaker_btn {
+    display: inline-block;   /* 가로로 나열 */
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    text-align: center;
+    border: 1px solid #ccc;
+    margin: 0;
+}
+
+
+.next, .prev {
+    border: 1px solid #ccc;
+    padding: 0 10px;
+}
+.next a, .prev a {
+    color: #ccc;
+}
+.active{							/* 현재 페이지 버튼 */
+	border : 2px solid black;
+	font-weight:400;
+}

@@ -1,0 +1,328 @@
+@charset "UTF-8";
+*{
+	margin: 0;
+	padding: 0;
+}
+
+a{
+	text-decoration: none;
+	color: black;
+}
+
+.wrapper{
+	width: 100%;
+}
+
+.wrap{
+	width: 800px;
+	margin: 0 auto;
+}
+
+.join_hr{
+	width: 100%;
+}
+
+.logo_wrap{
+	width: 100%;
+	height:100px;
+	margin-top: 50px;
+	text-align: center;
+}
+
+.logo_wrap img{
+	width: 50%;
+	height: 100%;
+}
+
+.id_wrap{
+	width: 100%;
+	margin-top: 20px;
+}
+
+.id_name{
+	font-size: 25px;
+	font-weight: bold;
+}
+
+.id_input_wrap{
+	width: 100%;
+	height: 30px;
+}
+
+.id_input{
+	width: 100%;
+	height: 100%;
+	border: 1px solid gray;
+	font-size: 28px;
+}
+/* 아이디 중복검사  */
+.id_input_re_1{
+	/* 동록된 아이디가 존재하지 않을떄 */
+	color: green;
+	display: none;
+}
+
+.id_input_re_2{
+	/* 이미 아이디가 존재할때  */
+	color: red;
+	display: none;
+}
+
+/* 메일 중복검사  */
+.mail_input_re_1{
+	/* 동록된 아이디가 존재하지 않을떄 */
+	color: green;
+	display: none;
+}
+
+.mail_input_re_2{
+	/* 이미 아이디가 존재할때  */
+	color: red;
+	display: none;
+}
+
+.pw_wrap{
+	width: 100%;
+	margin-top: 20px;
+}
+
+.pw_name{
+	font-size: 25px;
+	font-weight: bold;
+}
+
+.pw_input_wrap{
+	width: 100%;
+	height: 30px;
+}
+
+.pw_input{
+	width: 100%;
+	height: 100%;
+	border: 1px solid gray;
+	font-size: 28px;
+}
+
+.repw_wrap{
+	width: 100%;
+	margin-top: 20px;
+}
+
+.repw_name{
+	font-size: 25px;
+	font-weight: bold;
+}
+
+.repw_input_wrap{
+	width: 100%;
+	height: 30px;
+}
+
+.repw_input{
+	width: 100%;
+	height: 100%;
+	border: 1px solid gray;
+	font-size: 28px;
+}
+
+.repw_input_re_1{
+	color: green;
+	display: none;
+}
+
+.repw_input_re_2{
+	color: red;
+	display: none;
+}
+
+.member_wrap{
+	width: 100%;
+	margin-top: 20px;
+}
+
+.member_name{
+	font-size: 25px;
+	font-weight: bold;
+}
+
+.member_input_wrap{
+	width: 100%;
+	height: 30px;
+}
+
+.member_input{
+	width: 100%;
+	height: 100%;
+	border: 1px solid gray;
+	font-size: 28px;
+	box-sizing: border-box;
+}
+
+.nickname_wrap{
+	width: 100%;
+	margin-top: 20px;
+}
+
+.nickname_name{
+	font-size: 25px;
+	font-weight: bold;
+}
+
+.nickname_input_wrap{
+	width: 100%;
+	height: 30px;
+}
+
+.nickname_input{
+	width: 100%;
+	height: 100%;
+	border: 1px solid gray;
+	font-size: 28px;
+}
+
+
+.mail_wrap{
+	width: 100%;
+	margin-top: 20px;
+}
+
+.mail_name{
+	font-size: 25px;
+	font-weight: bold;
+}
+
+.mail_input_wrap{
+	width: 100%;
+	height: 30px;
+}
+
+.mail_input{
+	width: 100%;
+	height: 100%;
+	font-size: 28px;
+}
+
+.mail_ok_wrap{
+	width: 100%;
+	height: 100%;
+	margin-top:5px;
+	
+}
+
+.mail_ok_input_wrap{
+	width: 77%;
+	height: 30px;
+	float:left;
+}
+
+.mail_ok_input{
+	width: 100%;
+	height: 100%;
+	margin-top: 10px;
+}
+
+.mail_ok_btn_wrap{
+	float:right;
+	width: 20%;
+	height: 34px;
+	margin-left: 10px;
+	margin-top: 10px;
+	
+}
+
+.mail_ok_btn{
+	width: 100%;
+	height: 100%;
+	border-radius: 10px;
+	color: white;
+	background-color: #6B8E23;
+}
+
+.address_wrap{
+	width: 100%;
+	margin-top: 20px;
+}
+
+.address_name{
+	font-size: 25px;
+	font-weight: bold;
+}
+
+.address_input_1_wrap{
+	width: 77%;
+	height: 30px;
+	float:left;
+}
+
+.address_input_1{
+	width: 100%;
+	height: 100%;
+}
+
+.address_btn_wrap{
+	width:20%;
+	float: right;
+	height: 34px;
+	margin-left: 10px;
+}
+
+.address_btn{
+	width: 100%;
+	height: 100%;
+	border-radius: 10px;
+	color: white;
+	background-color: #6B8E23;
+}
+
+.address_input_2_wrap{
+	width: 100%;
+	height: 30px;
+	margin-top: 10px;
+}
+
+.address_input_2{
+	width: 100%;
+	height: 100%;
+}
+
+.address_input_3_wrap{
+	width: 100%;
+	height: 30px;
+	margin-top: 10px;
+}
+
+.address_input_3{
+	width: 100%;
+	height: 100%;
+}
+
+.warn{
+	color: red;
+	display: none;
+}
+
+.member_join_btn_wrap{
+	width: 100%;
+	height: 45px;
+	
+	margin-top: 20px;
+}
+
+.member_join_btn{
+	width: 100%;
+	height: 100%;
+	border-radius: 10px;
+	background: skyblue;
+	font-size: 25px;
+	font-weight: bold;
+}
+
+.join_hr_2{
+	margin-top:30px;
+	width: 100%;
+}
+
+/* float 속성 해제 */
+.clearfix{
+	clear: both;
+}

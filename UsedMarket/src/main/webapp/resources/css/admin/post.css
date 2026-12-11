@@ -1,0 +1,93 @@
+@charset "UTF-8";
+*{
+	margin: 0;
+	padding:0;
+}
+.wrapper{
+	width: 100%;
+}
+
+.wrap{
+	width: 1080px;
+	margin: 0 auto;
+	display: flex; /*flex 배치 가로방향으로 왼쪽부터 */
+	flex-direction: row;
+	justify-content: flex-start;
+}
+
+.content_wrapper{
+	width: 80%;
+	height: 800px;
+	float:left;
+	border-left: 1px solid black;
+	flex: 1; /* 남은 공간을 모두 차지 */
+}
+
+.content_wrap{
+	margin: 20px;
+	height: 100%;
+	width: 100%;
+}
+
+/* 제목 영역 */
+.title_wrap {
+    margin-bottom: 25px;
+}
+.title_name {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+.title_input {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+/* 설명 */
+.contentd_wrap {
+    margin-bottom: 25px;
+}
+.contentd_name {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+.contentd_input {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    resize: none;
+}
+
+.post_hr{
+	border: 1px solid #ccc;
+}
+
+/*버튼 */
+.contentd_btn_wrap{
+	width: 200px;
+	height: 70px;
+	padding-top: 10px;	
+}
+
+.contentd_btn{
+	width: 100%;
+	height: 100%;
+	background-color: lightgray;
+	border-radius: 6px;
+	border: 1px solid #ccc;
+	font-szie: 20px;
+	font-weight: 500;
+}
+
+
+
+.warn{
+	display:none;
+	color: red;
+}

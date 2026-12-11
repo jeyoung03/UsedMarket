@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+  <mapper namespace="com.shop.mapper.AdminMapper" >
+  	<insert id="adminpostInsert" parameterType="com.shop.model.AdminpostVO">
+  		insert into adminpost(memberid, title, content, created_at, updated_at) values(#{memberId},#{title},#{content},SYSDATE,SYSDATE)
+  	</insert>
+  	
+  	<select id="adminpostSelect" resultType="com.shop.model.AdminpostVO">
+  		<![CDATA[
+        SELECT * FROM (
+            SELECT p.postId, p.title, p.created_at, p.updated_at, m.memberNickname
+            FROM ADMINPOST p
+            JOIN MEMBER_INFO m ON p.memberId = m.memberId
+            ORDER BY p.postId DESC
+        ) WHERE ROWNUM <= 7
+    ]]>
+  	</select>
+	
+	<update id="notionUpdate" parameterType="com.shop.model.AdminpostVO">
+		update ADMINPOST set title=#{title}, content=#{content}, updated_at = SYSDATE, memberId = #{memberId} where postId = #{postId}
+	</update>
+	
+	<select id="memberlistSelect" resultType="com.shop.model.MemberVO">
+		select * from MEMBER_INFO
+	</select>
+	
+	<select id="membertotalSelect" resultType="int">
+      
+          select count(*) from MEMBER_INFO
+          
+          <if test="keyword != null">
+          
+             where title like '%' || #{keyword} || '%'
+          
+          </if>
+     </select> 
+     
+     <select id="adminstrationUpdate" parameterType="com.shop.model.MemberVO">
+     	update MEMBER_INFO set memberRole = #{memberRole} , status = #{status}, memberLevel = #{memberLevel} where memberId=#{memberId}
+     </select>
+ </mapper>

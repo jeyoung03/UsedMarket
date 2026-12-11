@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+ <mapper namespace="com.shop.mapper.ChatMapper" >
+	<insert id="chatInsert" parameterType="com.shop.model.ChatVO">
+		INSERT INTO TRADE_CHAT (CHATID, GOODSID, SENDER, MESSAGE, CREATED_AT)
+        VALUES (TRADE_CHAT_SEQ.NEXTVAL, #{goodsId}, #{sender}, #{message}, SYSTIMESTAMP) 
+	</insert>	
+	
+	 <select id="chatlistSelect" parameterType="int" resultType="com.shop.model.ChatVO">
+        SELECT CHATID, GOODSID, SENDER, MESSAGE, CREATED_AT
+        FROM TRADE_CHAT
+        WHERE GOODSID = #{goodsId}
+        ORDER BY ChatId
+    </select>
+    
+    <select id="chatlistSelect2" parameterType="int" resultType="com.shop.model.ChatVO">
+        SELECT CHATID, GOODSID, SENDER, MESSAGE, CREATED_AT
+        FROM TRADE_CHAT
+        WHERE GOODSID = #{goodsId}
+        ORDER BY created_At desc
+    </select>
+    
+     <select id="sellerSelect" parameterType="string" resultType="int">
+        SELECT goodsId
+        FROM GOODS_INFO
+        WHERE seller = #{memberId}
+    </select>
+
+    <!-- buyer가 참여한 채팅의 goodsId -->
+    <select id="buyerSelect" parameterType="string" resultType="int">
+        SELECT goodsId
+        FROM GOODS_INFO
+        WHERE buyer = #{memberId}
+    </select>
+    
+ </mapper>

@@ -1,0 +1,125 @@
+@charset "UTF-8";
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Noto Sans KR', sans-serif;
+}
+
+body {
+    background-color: #f9f9f9;
+    color: #333;
+    line-height: 1.6;
+}
+
+.wrapper {
+    width: 100%;
+}
+
+.wrap {
+    width: 1080px;
+    margin: 120px auto 50px auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.title_wrap {
+    font-size: 1.6rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+.seller_wrap, .price_wrap, .contentd_wrap, .seller_region_wrap {
+    margin: 20px 0;
+}
+
+.price_wrap label {
+    font-size: 1.4rem;
+    color: #000;   /* 검은색으로 변경 */
+    font-weight: bold;
+}
+
+.contentd_wrap {
+    background: #fafafa;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+#result_card {
+    position: relative;
+    text-align: center;
+    margin: 20px 0;
+}
+
+#result_card img {
+    max-width: 500px;   /* 최대 너비 제한 */
+    max-height: 500px;  /* 최대 높이 제한 */
+    width: auto;        /* 원본 비율 유지 */
+    height: auto;       /* 원본 비율 유지 */
+    display: block;
+    margin: 0 auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.btn_wrap{
+	width: 100%;
+	height: 80px;
+	border-top: 2px solid #eee;  
+	margin-top: 10px;
+	padding-top: 10px;
+	display: flex;
+	gap: 10px;
+}
+
+
+.list_btn_wrap{
+	width: 30%;
+	height: 100%;
+}
+
+.list_btn{
+	width: 100%;
+	height: 100%;
+	border-radius: 6px;
+	border: 1px solid #ccc;
+	font-size: 20px;
+	font-weight: 500;
+}
+
+.buyer_btn_wrap{
+	width: 30%;
+	height: 100%;
+}
+
+.buyer_btn{
+	width: 100%;
+	height: 100%;
+	border-radius: 6px;
+	border: 1px solid #ccc;
+	font-size: 20px;
+	font-weight: 500;
+	background-color: rgb(255, 102,102);
+}
+
+.seller_btn_wrap{
+	width: 30%;
+	height: 100%;
+}
+
+.seller_btn{
+	width: 100%;
+	height: 100%;
+	border-radius: 6px;
+	border: 1px solid #ccc;
+	font-size: 20px;
+	font-weight: 500;
+	background-color: rgb(135,206,250);
+}
+
+

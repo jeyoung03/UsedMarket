@@ -1,0 +1,105 @@
+@charset "UTF-8";
+*{
+	margin: 0;
+	padding:0;
+	box-sizing: border-box;
+    font-family: 'Noto Sans KR', sans-serif;
+}
+.wrapper{
+	width: 100%;
+}
+
+
+.wrap{
+	width: 1080px;
+	margin: 0 auto;
+	display: flex; /*flex 배치 가로방향으로 왼쪽부터 */
+	flex-direction: row;
+	justify-content: flex-start;
+	padding: 40px;
+}
+
+.content_wrapper{
+	width: 80%;
+	height: 800px;
+	float:left;
+	border-left: 1px solid black;
+	flex: 1; /* 남은 공간을 모두 차지 */
+}
+
+.content_wrap{
+	margin: 20px;
+	width: 100%;
+	
+}
+
+.warn{
+	color: red;
+	display: none;
+}
+
+.memberName_wrap{
+	width: 100%;
+	margin-bottom: 30px;
+}
+
+.memberName_wrap span{
+	display: inline-block;
+	width: 15%;
+	font-size: 28px;
+	font-weight: bold;
+}
+
+.memberName_input{
+	width: 70%;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+
+
+.memberNickname_wrap{
+	width: 100%;
+	margin-bottom: 30px;
+}
+
+.memberNickname_wrap span{
+	display: inline-block;
+	width: 15%;
+	font-size: 28px;
+	font-weight: bold;
+}
+
+.memberNickname_input{
+	width: 70%;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.btn_wrap{
+	width: 100%;
+	height: 80px;
+	border-top: 2px solid #eee;  
+	margin-top: 10px;
+	padding-top: 10px;
+	display: flex;
+	gap: 10px;
+}
+
+.update_btn_wrap{
+	width: 30%;
+	height: 100%;
+}
+
+.update_btn{
+	width: 100%;
+	height: 100%;
+	border-radius: 6px;
+	border: 1px solid #ccc;
+	font-size: 20px;
+	font-weight: 500;
+}

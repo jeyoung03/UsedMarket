@@ -1,0 +1,119 @@
+@charset "UTF-8";
+*{
+	margin: 0;
+	padding:0;
+	box-sizing: border-box;
+}
+.wrapper{
+	width: 100%;
+}
+
+.wrap{
+	width: 1080px;
+	margin-top: 120px;
+	margin: 0 auto;
+}
+/* 공지 영역 */
+.notion_wrap {
+    width: 100%;
+    margin: 20px;
+    background: #ffffff;
+    border: 0.5px solid rgba(0,0,0,0.12);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.notion_wrap table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.notion_wrap thead {
+    background: #f5f5f3;
+    border-bottom: 0.5px solid rgba(0,0,0,0.12);
+}
+
+.notion_wrap th {
+    padding: 10px 20px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #888780;
+    text-align: center;
+}
+
+.notion_wrap td {
+    padding: 13px 20px;
+    font-size: 14px;
+    text-align: center;
+    color: #2c2c2a;
+    border-bottom: 0.5px solid rgba(0,0,0,0.08);
+}
+
+.notion_wrap tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.notion_wrap tbody tr:hover {
+    background: #f5f5f3;
+    cursor: pointer;
+}
+
+.notion_wrap tbody tr:hover .move {
+    color: #185fa5;
+}
+
+.notion_line {
+    border-right: none;
+    width: 80px;
+    color: #888780 !important;
+    font-size: 13px !important;
+}
+
+.notion_title,
+.notion_wrap td:nth-child(2) {
+    width: 40%;
+    text-align: left !important;
+    padding-left: 20px !important;
+}
+
+
+.notion_wrap td:nth-child(4),
+.notion_wrap td:nth-child(5) {
+    font-size: 12px;
+    color: #888780;
+}
+
+
+
+
+	/* 페이지 버튼 인터페이스 */
+.pageMaker_wrap{
+	text-align: center;
+    margin-top: 30px;
+    margin-bottom: 40px;
+}
+.pageMaker_wrap a{
+	color : black;
+}
+.pageMaker{
+    list-style: none;
+    display: inline-block;
+}	
+.pageMaker_btn {
+    float: left;
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    margin-left: 20px;
+}
+.next, .prev {
+    border: 1px solid #ccc;
+    padding: 0 10px;
+}
+.next a, .prev a {
+    color: #ccc;
+}
+.active{							/* 현재 페이지 버튼 */
+	border : 2px solid black;
+	font-weight:400;
+}

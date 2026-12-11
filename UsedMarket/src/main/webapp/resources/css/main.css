@@ -1,0 +1,225 @@
+@charset "UTF-8";
+*{
+	margin: 0;
+	padding:0;
+	box-sizing: border-box;
+}
+.wrapper{
+	width: 100%;
+}
+
+.wrap{
+	width: 1080px;
+	margin-top: 120px;
+	margin: 0 auto;
+}
+/* 게시판 밖 오른쪽 상단 */
+/* 게시판 밖, 바로 위 오른쪽 끝 */
+.notion_header_outside {
+    display: flex;
+    justify-content: flex-end; /* 오른쪽 끝으로 붙이기 */
+    width: 100%;
+    margin-top:20px;
+    border-radius: 12px 12px 0 0; /* 위쪽만 둥글게 */
+    border-bottom: none;
+}
+
+/* 버튼 스타일 - 게시판과 어울리게 */
+.btn_all_posts {
+    background-color: #f5f5f3; /* 게시판 헤더랑 비슷한 색 */
+    color: #2c2c2a;
+    border: 0.5px solid rgba(0,0,0,0.12);
+    padding: 6px 12px;
+    font-size: 13px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn_all_posts:hover {
+    background-color: #e0e0de; /* hover 시 살짝 진하게 */
+}
+
+
+
+/* 공지 영역 */
+.notion_wrap {
+    width: 100%;
+    background: #ffffff;
+    border: 0.5px solid rgba(0,0,0,0.12);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.notion_wrap table {
+    width: 100%;
+    border-collapse: collapse;
+    height: 100%;
+}
+
+.notion_wrap thead {
+    background: #f5f5f3;
+    border-bottom: 0.5px solid rgba(0,0,0,0.12);
+}
+
+.notion_wrap th {
+    padding: 10px 20px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #888780;
+    text-align: center;
+}
+
+.notion_wrap td {
+    padding: 13px 20px;
+    font-size: 14px;
+    text-align: center;
+    color: #2c2c2a;
+    border-bottom: 0.5px solid rgba(0,0,0,0.08);
+}
+
+.notion_wrap tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.notion_wrap tbody tr:hover {
+    background: #f5f5f3;
+    cursor: pointer;
+}
+
+.notion_wrap tbody tr:hover .move {
+    color: #185fa5;
+}
+
+.notion_line {
+    border-right: none;
+    width: 80px;
+    color: #888780 !important;
+    font-size: 13px !important;
+}
+
+.notion_title,
+.notion_wrap td:nth-child(2) {
+    width: 40%;
+    text-align: left !important;
+    padding-left: 20px !important;
+}
+
+
+.notion_wrap td:nth-child(4),
+.notion_wrap td:nth-child(5) {
+    font-size: 12px;
+    color: #888780;
+}
+/* 컨텐츠 영역 */
+.content_wrap {
+    width: 100%;
+    background: #ffffff; /* notion_wrap과 같은 흰색 배경 */
+    border: 0.5px solid rgba(0,0,0,0.12); /* 얇은 테두리 */
+    border-radius: 12px; /* 둥근 모서리 */
+    padding: 20px; /* 내부 여백 */
+}
+
+/* 상품 리스트 레이아웃 */
+.goods-list {
+    display: flex;
+    flex-wrap: wrap; /* 여러 줄로 배치 */
+    gap: 20px; /* 카드 간격 */
+    justify-content: flex-start;
+}
+
+/* 개별 상품 카드 */
+.goods-card {
+    width: 240px;
+    background: #f9f9f7; /* notion_wrap과 어울리는 밝은 톤 */
+    border: 0.5px solid rgba(0,0,0,0.08);
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+/* hover 효과 */
+.goods-card:hover {
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    transform: translateY(-3px);
+    cursor: pointer;
+}
+
+/* 상품 제목 */
+.goods-card h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 10px 0;
+    color: #2c2c2a;
+}
+
+/* 상품 가격 */
+.goods-card p {
+    font-size: 14px;
+    color: #555;
+    margin: 5px 0;
+}
+
+/*판매 상태 */
+.status_selling{
+	font-size: 14px;
+    color: green !important;
+    margin: 5px 0;
+}
+
+.status_trading{
+	font-size: 14px;
+    color: red !important;
+    margin: 5px 0;
+}
+
+.status_deliverling{
+	font-size: 14px;
+    color: blue !important;
+    margin: 5px 0;
+}
+
+.status_finish{
+	font-size: 14px;
+    color: green !important;
+    margin: 5px 0;
+}
+
+.status_trade_end{
+	font-size: 14px;
+    color: black !important;
+    margin: 5px 0;
+}
+
+.goods-card #uploadResult {
+    width: 100%;
+    height: 200px;       /* 항상 200px 높이 */
+    overflow: hidden;
+    background: #eee;    /* 배경색을 주면 영역이 눈에 보임 */
+    margin-bottom: 10px;
+}
+
+.goods-card #uploadResult img {
+    width: 100%;
+    height: 100%;        /* 컨테이너 높이에 맞게 강제 */
+    object-fit: cover;   /* 꽉 채우기 */
+}
+
+
+/* 상품 카드 이미지 영역 고정 높이 */
+#uploadResult_\* div#result_card {
+    width: 100%;
+    height: 180px;          /* 원하는 높이로 조절 */
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f5f5f5;
+}
+
+#uploadResult_\* div#result_card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;      /* 비율 유지하면서 꽉 채움 */
+}
+

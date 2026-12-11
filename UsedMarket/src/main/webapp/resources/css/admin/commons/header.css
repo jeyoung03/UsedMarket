@@ -1,0 +1,61 @@
+@charset "UTF-8";
+
+.header_wrap{
+	flex-shrink: 0; /* 공간이 부족해도 줄어들지마라 */
+	position: sticky; /*특정 위치가면 고정 */
+	width: 13%;
+	height: 100%;
+}
+
+.adminpage_wrap{
+	margin-top: 20px;
+	height: 20%;
+	width: 100%;
+}
+
+.adminpage_name{
+	font-size: 25px;
+	font-weight: bold;
+}
+
+.logout_wrap{
+	text-decoration: none;
+	margin-top: 10px;
+}
+
+.logout_wrap a:hover{
+	color: skyblue;
+}
+
+.header_hr{
+	width: 100%;
+	margin-top: 50px;
+	margin-bottom: 50px;
+}
+
+.admin_wrap{
+	margin-top: 20px;
+	height: 30%;
+	width: 100%;
+}
+
+.admin_name{
+	font-size: 25px;
+	font-weight: bold;
+}
+
+.admin_content_list{
+	margin-top:10px;
+}
+
+.admin_content_list li{
+	list-style: none;
+	margin-top:10px;
+}
+
+.admin_content_list li:hover{
+	color: skyblue;
+}
+
+
+.
