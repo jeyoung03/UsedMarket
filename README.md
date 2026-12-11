@@ -1,4 +1,4 @@
-# 🛒 자유시장 (FreeMarket)
+# 🛒 자유시장 (UsedMarket)
 
 > 판매자와 구매자가 온라인 환경에서 안전하게 거래할 수 있도록 지원하는 웹 마켓플레이스 플랫폼
 
@@ -91,3 +91,8 @@ FreeMarket/
     │   ├── resources/com/shop/mapper/   # MyBatis SQL XML 매퍼 파일
     │   └── webapp/WEB-INF/view/         # 역할/기능별 JSP 뷰 페이지 (admin, chat, member, mypage, trade)
     └── pom.xml
+```
+
+## 프로젝트 산출물(Docs)
+[시스템 요구사항 명세서](./docs/자유시장_요구사항_명세서.pdf)
+[시스템 설계서](./docs/자유시장_설계서.pdf)
