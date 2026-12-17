@@ -92,6 +92,21 @@ FreeMarket/
     │   └── webapp/WEB-INF/view/         # 역할/기능별 JSP 뷰 페이지 (admin, chat, member, mypage, trade)
     └── pom.xml
 ```
+<img width="431" height="302" alt="image04" src="" />
+
+
+
+
+
+## 실행화면
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/16f6cf60-93cd-4763-88ab-88623bc1c38f" width="24%" />
+  <img src="https://github.com/user-attachments/assets/d9b06145-ebce-4cf2-bca2-d319b22ab05f" width="24%" />
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/7ae46d2c-81d3-4a4e-8eff-14197fea85c1" width="24%" />
+ <img src="https://github.com/user-attachments/assets/556c5176-827a-49e2-ac9e-a205e8e391d7" width="24%" />
+</p>
 
 ## 프로젝트 산출물(Docs)
 * [ 요구사항 명세서 바로가기](./docs/자유시장_요구사항명세서.pdf)
