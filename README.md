@@ -92,11 +92,6 @@ FreeMarket/
     │   └── webapp/WEB-INF/view/         # 역할/기능별 JSP 뷰 페이지 (admin, chat, member, mypage, trade)
     └── pom.xml
 ```
-<img width="431" height="302" alt="image04" src="" />
-
-
-
-
 
 ## 실행화면
 <p align="center">
